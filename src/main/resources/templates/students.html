@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Étudiants</title>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-gray-100 min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-blue-700">🎓 Gestion des Étudiants</h1>
+
+        <div class="flex items-center gap-4">
+            <a href="/" class="text-gray-600 hover:text-blue-600 font-medium">
+                Accueil
+            </a>
+
+            <a href="/students/add"
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                ➕ Ajouter
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- CONTENU -->
+<div class="max-w-5xl mx-auto mt-8 bg-white p-6 rounded-xl shadow">
+
+    <h2 class="text-2xl font-bold mb-6 text-gray-700">
+        📋 Liste des étudiants
+    </h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border border-gray-200 rounded-lg overflow-hidden">
+
+            <thead class="bg-gray-100">
+            <tr>
+                <th class="p-3 text-gray-700 font-semibold">Nom</th>
+                <th class="p-3 text-gray-700 font-semibold">E-mail</th>
+                <th class="p-3 text-gray-700 font-semibold text-center">Matricule</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="s : ${students}"
+                class="hover:bg-blue-50 transition">
+
+                <td class="p-3 border-t font-medium"
+                    th:text="${s.name}">
+                </td>
+
+                <td class="p-3 border-t text-gray-600"
+                    th:text="${s.email}">
+                </td>
+
+                <td class="p-3 border-t text-center font-semibold text-blue-700"
+                    th:text="${s.matricule}">
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="3"
+                    class="p-6 text-center text-gray-400 italic">
+                    Aucun étudiant trouvé.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

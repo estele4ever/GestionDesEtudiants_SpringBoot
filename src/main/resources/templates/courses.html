@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Cours (UE)</title>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-gray-100 min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        <h1 class="text-xl font-bold text-blue-700">🎓 Gestion des Cours</h1>
+
+        <div class="flex items-center gap-4">
+            <a href="/" class="text-gray-600 hover:text-blue-600 font-medium">
+                Accueil
+            </a>
+
+            <a href="/courses/add"
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                ➕ Ajouter UE
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<!-- CONTENU -->
+<div class="max-w-6xl mx-auto mt-8 bg-white p-6 rounded-xl shadow">
+
+    <h2 class="text-2xl font-bold mb-6 text-gray-700">
+        📚 Liste des Cours (UE)
+    </h2>
+
+    <div class="overflow-x-auto">
+
+        <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+
+            <thead class="bg-gray-100 text-gray-700">
+            <tr>
+                <th class="p-3 text-left">Code</th>
+                <th class="p-3 text-left">Nom du Cours</th>
+                <th class="p-3 text-center">Coefficient</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="c : ${courses}"
+                class="hover:bg-blue-50 transition">
+
+                <td class="p-3 border-t font-medium text-blue-700"
+                    th:text="${c.code}">
+                </td>
+
+                <td class="p-3 border-t text-gray-700"
+                    th:text="${c.name}">
+                </td>
+
+                <td class="p-3 border-t text-center">
+
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold"
+                              th:text="${c.coefficient}">
+                        </span>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(courses)}">
+                <td colspan="3"
+                    class="p-6 text-center text-gray-400 italic">
+                    Aucun cours trouvé.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
